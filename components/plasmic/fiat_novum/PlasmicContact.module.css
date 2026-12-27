@@ -90,7 +90,7 @@
   display: flex;
   flex-direction: row;
   position: relative;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   width: auto;
   height: auto;
@@ -99,6 +99,8 @@
   flex-shrink: 0;
   left: auto;
   top: auto;
+  flex-wrap: wrap;
+  row-gap: 1rem;
   padding: 1%;
 }
 @media (max-width: 640px) {
@@ -106,6 +108,7 @@
     animation: none;
     display: flex;
     flex-direction: column;
+    align-items: center;
     column-gap: 0px;
   }
 }
