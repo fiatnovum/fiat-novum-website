@@ -131,6 +131,26 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
 
+  const stateSpecs: Parameters<typeof useDollarState>[0] = React.useMemo(
+    () => [
+      {
+        path: "copied",
+        type: "private",
+        variableType: "boolean",
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => false
+      }
+    ],
+    [$props, $ctx, $refs]
+  );
+
+  const $state = useDollarState(stateSpecs, {
+    $props,
+    $ctx,
+    $queries: {},
+    $q: {},
+    $refs
+  });
+
   const styleTokensClassNames = _useStyleTokens();
 
   return (
@@ -169,18 +189,100 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
           <UiButton
             className={classNames("__wab_instance", sty.uiButton__erc6Q)}
             iconSlot={
-              <Icon
-                className={classNames("__wab_instance", sty.icon__abTce)}
-                color={"currentColor"}
-                iconName={"Ta:Mail"}
-                size={24}
-                stroke={2}
-              />
+              <div className={classNames("all", sty.freeBox__vbYo)}>
+                <Icon
+                  className={classNames("__wab_instance", sty.icon__j0MoX)}
+                  color={"currentColor"}
+                  iconName={"Ta:Mail"}
+                  size={24}
+                  stroke={2}
+                  style={(() => {
+                    try {
+                      return {
+                        opacity: $state.copied ? 0 : 1,
+                        transform: $state.copied ? "scale(0.6)" : "scale(1)",
+                        transition: "opacity 200ms ease, transform 200ms ease"
+                      };
+                    } catch (e) {
+                      if (
+                        e instanceof TypeError ||
+                        e?.plasmicType === "PlasmicUndefinedDataError"
+                      ) {
+                        return undefined;
+                      }
+                      throw e;
+                    }
+                  })()}
+                />
+
+                <Icon
+                  className={classNames("__wab_instance", sty.icon__abTce)}
+                  color={"currentColor"}
+                  iconName={"Ta:Check"}
+                  size={24}
+                  stroke={2}
+                  style={(() => {
+                    try {
+                      return {
+                        opacity: $state.copied ? 1 : 0,
+                        transform: $state.copied ? "scale(1)" : "scale(0.6)",
+                        transition: "opacity 200ms ease, transform 200ms ease"
+                      };
+                    } catch (e) {
+                      if (
+                        e instanceof TypeError ||
+                        e?.plasmicType === "PlasmicUndefinedDataError"
+                      ) {
+                        return undefined;
+                      }
+                      throw e;
+                    }
+                  })()}
+                />
+              </div>
             }
             iconStart={true}
             justIcon={true}
             label={null}
-            linkTo={"mailto:asher@fiatnovum.com"}
+            onClick={async event => {
+              const $steps = {};
+
+              $steps["copyEmail"] = true
+                ? (() => {
+                    const actionArgs = {
+                      customFunction: async () => {
+                        return (async () => {
+                          const email = "asher@fiatnovum.com";
+                          if (navigator.clipboard?.writeText) {
+                            await navigator.clipboard.writeText(email);
+                          } else {
+                            const input = document.createElement("input");
+                            input.value = email;
+                            document.body.appendChild(input);
+                            input.select();
+                            document.execCommand("copy");
+                            document.body.removeChild(input);
+                          }
+                          $state.copied = true;
+                          setTimeout(() => {
+                            $state.copied = false;
+                          }, 2000);
+                        })();
+                      }
+                    };
+                    return (({ customFunction }) => {
+                      return customFunction();
+                    })?.apply(null, [actionArgs]);
+                  })()
+                : undefined;
+              if (
+                $steps["copyEmail"] != null &&
+                typeof $steps["copyEmail"] === "object" &&
+                typeof $steps["copyEmail"].then === "function"
+              ) {
+                $steps["copyEmail"] = await $steps["copyEmail"];
+              }
+            }}
           />
 
           <UiButton

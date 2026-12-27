@@ -82,10 +82,28 @@
     animation: none;
   }
 }
+.freeBox__vbYo {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.icon__j0MoX:global(.__wab_instance) {
+  animation: none;
+  max-width: 100%;
+  object-fit: cover;
+  grid-row-start: 1;
+  grid-column-start: 1;
+}
 .icon__abTce:global(.__wab_instance) {
   animation: none;
   max-width: 100%;
   object-fit: cover;
+  grid-row-start: 1;
+  grid-column-start: 1;
 }
 .uiButton__kulrr:global(.__wab_instance):global(.__wab_instance) {
   animation: none;

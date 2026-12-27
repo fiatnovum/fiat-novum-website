@@ -116,16 +116,70 @@
   width: auto;
   height: auto;
 }
+.freeBox__eTgvq {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  min-width: 0;
+}
 .icon__mwRl1:global(.__wab_instance) {
   max-width: 100%;
   object-fit: cover;
+  grid-row-start: 1;
+  grid-column-start: 1;
+}
+.icon__zMIu:global(.__wab_instance) {
+  max-width: 100%;
+  object-fit: cover;
+  grid-row-start: 1;
+  grid-column-start: 1;
+}
+.freeBox__qgrCh {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  min-width: 0;
 }
 .text__qInq3 {
   white-space: pre;
+  position: relative;
+  left: auto;
+  top: auto;
+  text-align: center;
+  grid-row-start: 1;
+  grid-column-start: 1;
+}
+.text__zauNp {
+  white-space: pre;
+  position: relative;
+  left: auto;
+  top: auto;
+  text-align: center;
+  grid-row-start: 1;
+  grid-column-start: 1;
+  transition-property: opacity, transform;
+  transition-duration: 1s, 1s;
+  -webkit-transition-property: opacity, transform;
+  -webkit-transition-duration: 1s, 1s;
 }
 .uiButton___19OTr:global(.__wab_instance):global(.__wab_instance) {
   width: auto;
   height: auto;
+}
+.freeBox__w3Px1 {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  min-width: 0;
 }
 .icon__m8GK6:global(.__wab_instance) {
   max-width: 100%;
