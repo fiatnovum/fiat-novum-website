@@ -1,0 +1,6 @@
+{
+  "name": "Git Version Control",
+  "proficiency": 4,
+  "iconName": "Ta:BrandGit",
+  "description": "I use Git to manage most of my software and engineering projects, though I couldn't tell you how to recover a lost commit using the reflog ;)"
+}

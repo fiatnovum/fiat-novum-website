@@ -1,0 +1,6 @@
+{
+  "name": "3D Printing",
+  "proficiency": 9,
+  "iconName": "Ta:Printer",
+  "description": "I have a lot of experience designing, building, and operating 3D printers. See [Meteoroid](/projects/meteoroid), my high-speed CoreXY toolchanging 3D printer."
+}
