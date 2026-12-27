@@ -267,7 +267,7 @@ function PlasmicPageSupportCustomHeader__RenderFunc(props: {
               sty.link__t05Ll
             )}
             component={Link}
-            href={"/#contact"}
+            href={`/contact`}
             legacyBehavior={false}
             platform={"nextjs"}
           >

@@ -61,6 +61,8 @@ import {
   useGlobalActions
 } from "@plasmicapp/host";
 
+import UiButton from "../../UI/UiButton"; // plasmic-import: bCv3rmLWmiVO/component
+import Icon from "@/components/UI/Icon"; // plasmic-import: OpaZzHv7Edxu/codeComponent
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 77YCnrwhevb2XmBSeMeRKC/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 77YCnrwhevb2XmBSeMeRKC/styleTokensProvider
 
@@ -83,7 +85,6 @@ export const PlasmicPageSupportCustomFooter__ArgProps =
 
 export type PlasmicPageSupportCustomFooter__OverridesType = {
   root?: Flex__<"div">;
-  freeBox?: Flex__<"div">;
   copyright2026AsherEdwards?: Flex__<"div">;
 };
 
@@ -130,6 +131,26 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
   const refsRef = React.useRef({});
   const $refs = refsRef.current;
 
+  const stateSpecs: Parameters<typeof useDollarState>[0] = React.useMemo(
+    () => [
+      {
+        path: "copied",
+        type: "private",
+        variableType: "boolean",
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => false
+      }
+    ],
+    [$props, $ctx, $refs]
+  );
+
+  const $state = useDollarState(stateSpecs, {
+    $props,
+    $ctx,
+    $queries: {},
+    $q: {},
+    $refs
+  });
+
   const styleTokensClassNames = _useStyleTokens();
 
   return (
@@ -147,11 +168,7 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
         sty.root
       )}
     >
-      <div
-        data-plasmic-name={"freeBox"}
-        data-plasmic-override={overrides.freeBox}
-        className={classNames("all", sty.freeBox)}
-      >
+      <div className={classNames("all", sty.freeBox__qg5L6)}>
         <div
           data-plasmic-name={"copyright2026AsherEdwards"}
           data-plasmic-override={overrides.copyright2026AsherEdwards}
@@ -161,7 +178,180 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
             sty.copyright2026AsherEdwards
           )}
         >
-          {"Copyright 2026 Asher Edwards"}
+          <React.Fragment>
+            {(() => {
+              const year = new Date(Date.now()).getFullYear();
+              return `© ${year} Asher Edwards`;
+            })()}
+          </React.Fragment>
+        </div>
+        <div className={classNames("all", sty.freeBox__tAwbd)}>
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__erc6Q)}
+            iconSlot={
+              <div className={classNames("all", sty.freeBox__vbYo)}>
+                <Icon
+                  className={classNames("__wab_instance", sty.icon__j0MoX)}
+                  color={"currentColor"}
+                  iconName={"Ta:Mail"}
+                  size={24}
+                  stroke={2}
+                  style={(() => {
+                    try {
+                      return {
+                        opacity: $state.copied ? 0 : 1,
+                        transform: $state.copied ? "scale(0.6)" : "scale(1)",
+                        transition: "opacity 200ms ease, transform 200ms ease"
+                      };
+                    } catch (e) {
+                      if (
+                        e instanceof TypeError ||
+                        e?.plasmicType === "PlasmicUndefinedDataError"
+                      ) {
+                        return undefined;
+                      }
+                      throw e;
+                    }
+                  })()}
+                />
+
+                <Icon
+                  className={classNames("__wab_instance", sty.icon__abTce)}
+                  color={"currentColor"}
+                  iconName={"Ta:Check"}
+                  size={24}
+                  stroke={2}
+                  style={(() => {
+                    try {
+                      return {
+                        opacity: $state.copied ? 1 : 0,
+                        transform: $state.copied ? "scale(1)" : "scale(0.6)",
+                        transition: "opacity 200ms ease, transform 200ms ease"
+                      };
+                    } catch (e) {
+                      if (
+                        e instanceof TypeError ||
+                        e?.plasmicType === "PlasmicUndefinedDataError"
+                      ) {
+                        return undefined;
+                      }
+                      throw e;
+                    }
+                  })()}
+                />
+              </div>
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            onClick={async event => {
+              const $steps = {};
+
+              $steps["copyEmail"] = true
+                ? (() => {
+                    const actionArgs = {
+                      customFunction: async () => {
+                        return (async () => {
+                          const email = "asher@fiatnovum.com";
+                          if (navigator.clipboard?.writeText) {
+                            await navigator.clipboard.writeText(email);
+                          } else {
+                            const input = document.createElement("input");
+                            input.value = email;
+                            document.body.appendChild(input);
+                            input.select();
+                            document.execCommand("copy");
+                            document.body.removeChild(input);
+                          }
+                          $state.copied = true;
+                          setTimeout(() => {
+                            $state.copied = false;
+                          }, 2000);
+                        })();
+                      }
+                    };
+                    return (({ customFunction }) => {
+                      return customFunction();
+                    })?.apply(null, [actionArgs]);
+                  })()
+                : undefined;
+              if (
+                $steps["copyEmail"] != null &&
+                typeof $steps["copyEmail"] === "object" &&
+                typeof $steps["copyEmail"].then === "function"
+              ) {
+                $steps["copyEmail"] = await $steps["copyEmail"];
+              }
+            }}
+          />
+
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__kulrr)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__yFue)}
+                color={"currentColor"}
+                iconName={"Ta:BrandLinkedin"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"https://www.linkedin.com/in/asher-j-edwards1/"}
+          />
+
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__mXbt6)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__nld9K)}
+                color={"currentColor"}
+                iconName={"Ta:BrandYoutube"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"https://www.youtube.com/@FiatNovumEngineering"}
+          />
+
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__kxw7L)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__ugHg3)}
+                color={"currentColor"}
+                iconName={"Ta:BrandGithub"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"https://github.com/techy-robot"}
+          />
+
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__enGi)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__p4ILk)}
+                color={"currentColor"}
+                iconName={"Fn:Kofi"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"https://ko-fi.com/fiatnovum"}
+          />
         </div>
       </div>
     </div>
@@ -169,8 +359,7 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
 }
 
 const PlasmicDescendants = {
-  root: ["root", "freeBox", "copyright2026AsherEdwards"],
-  freeBox: ["freeBox", "copyright2026AsherEdwards"],
+  root: ["root", "copyright2026AsherEdwards"],
   copyright2026AsherEdwards: ["copyright2026AsherEdwards"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
@@ -178,7 +367,6 @@ type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  freeBox: "div";
   copyright2026AsherEdwards: "div";
 };
 
@@ -244,7 +432,6 @@ export const PlasmicPageSupportCustomFooter = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    freeBox: makeNodeComponent("freeBox"),
     copyright2026AsherEdwards: makeNodeComponent("copyright2026AsherEdwards"),
 
     // Metadata about props expected for PlasmicPageSupportCustomFooter

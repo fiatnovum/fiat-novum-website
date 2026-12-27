@@ -199,6 +199,10 @@ PLASMIC.registerComponent(Icon, {
       type: "string",
       displayName: "Class Name",
     },
+    style: {
+      type: "string",
+      displayName: "Style",
+    },
   },
   styleSections: true,
 });
