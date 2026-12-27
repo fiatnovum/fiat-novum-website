@@ -169,7 +169,7 @@ export default function StarOfBethlehem({
                 className={styles.closeButton}
                 size="small"
                 outlineStyle={true}
-                justIcon={["justIcon"]}
+                justIcon={true}
                 ariaLabel="Close verse popover"
                 iconSlot={<IconX size={14} stroke={2} aria-hidden="true" />}
                 onClick={() => setIsOpen(false)}

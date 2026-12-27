@@ -1,0 +1,7 @@
+{
+  "name": "Linux",
+  "proficiency": 6,
+  "iconName": "Ta:Terminal2",
+  "description": "I work with Linux embedded systems and custom firmware for microcontroller-based hardware. For my smart glasses project, I built custom main software on top of Linux paired with embedded firmware running on custom interface PCBs."
+}
+

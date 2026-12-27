@@ -1,0 +1,6 @@
+{
+  "name": "Robotics",
+  "proficiency": 8,
+  "iconName": "Ta:Robot",
+  "description": "My Design Engineering track at Colorado School of Mines is Robotics & Automation. I have built autonomous motion planning software (including localization, PID algorithms, motion queues, and a user front-end), engineered custom gearbox and encoder designs for a 12-motor hand-held robotic cat, and built a high-speed CoreXY motion system for [Meteoroid](/projects/meteoroid)."
+}

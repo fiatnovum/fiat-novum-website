@@ -1,0 +1,6 @@
+{
+  "name": "Embedded Hardware",
+  "proficiency": 7,
+  "iconName": "Ta:Cpu",
+  "description": "I design, build, and debug many custom embedded hardware, weither it is my circuit boards or a raspberry pi. Projects include [CACKLE](/projects/cackle), a 4-motor DC control board built around an embedded SAMD21 processor, and custom smart glasses interface PCBs. I also occasionally help review student PCBs to catch critical faults like shorts and provide feedback."
+}
