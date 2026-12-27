@@ -4,6 +4,7 @@ import React from 'react';
 import Callout from '@/components/ContentComponents/Callout';
 import UiButton from '@/components/UI/UiButton';
 import NewsletterSubscribe from '@/components/ContentComponents/NewsletterSubscribe';
+import Icon from '@/components/UI/Icon';
 
 export interface KofiCalloutProps {
   title?: string;
@@ -76,11 +77,11 @@ export const KofiCallout: React.FC<KofiCalloutProps> = ({
               label={buttonText}
               iconStart={true}
               iconSlot={
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src="https://storage.ko-fi.com/cdn/brandasset/v2/kofi_symbol.png"
-                  alt="Ko-fi Logo"
-                  style={{ height: '20px', width: 'auto', display: 'inline-block', verticalAlign: 'middle', flexShrink: 0 }}
+                <Icon
+                  iconName={"FN:KoFi"}
+                  size={20}
+                  stroke={1.5}
+                  color="var(--plasmic-token-basic-black)"
                 />
               }
             />
