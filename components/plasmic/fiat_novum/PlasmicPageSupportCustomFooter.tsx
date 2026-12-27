@@ -61,6 +61,8 @@ import {
   useGlobalActions
 } from "@plasmicapp/host";
 
+import UiButton from "../../UI/UiButton"; // plasmic-import: bCv3rmLWmiVO/component
+import Icon from "@/components/UI/Icon"; // plasmic-import: OpaZzHv7Edxu/codeComponent
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 77YCnrwhevb2XmBSeMeRKC/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 77YCnrwhevb2XmBSeMeRKC/styleTokensProvider
 
@@ -83,7 +85,6 @@ export const PlasmicPageSupportCustomFooter__ArgProps =
 
 export type PlasmicPageSupportCustomFooter__OverridesType = {
   root?: Flex__<"div">;
-  freeBox?: Flex__<"div">;
   copyright2026AsherEdwards?: Flex__<"div">;
 };
 
@@ -147,11 +148,7 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
         sty.root
       )}
     >
-      <div
-        data-plasmic-name={"freeBox"}
-        data-plasmic-override={overrides.freeBox}
-        className={classNames("all", sty.freeBox)}
-      >
+      <div className={classNames("all", sty.freeBox__qg5L6)}>
         <div
           data-plasmic-name={"copyright2026AsherEdwards"}
           data-plasmic-override={overrides.copyright2026AsherEdwards}
@@ -161,7 +158,81 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
             sty.copyright2026AsherEdwards
           )}
         >
-          {"Copyright 2026 Asher Edwards"}
+          <React.Fragment>
+            {(() => {
+              const year = new Date(Date.now()).getFullYear();
+              return `© ${year} Asher Edwards`;
+            })()}
+          </React.Fragment>
+        </div>
+        <div className={classNames("all", sty.freeBox__tAwbd)}>
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__erc6Q)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__abTce)}
+                color={"currentColor"}
+                iconName={"Ta:Mail"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"mailto:asher@fiatnovum.com"}
+          />
+
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__kulrr)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__yFue)}
+                color={"currentColor"}
+                iconName={"Ta:BrandLinkedin"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"https://www.linkedin.com/in/asher-j-edwards1/"}
+          />
+
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__mXbt6)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__nld9K)}
+                color={"currentColor"}
+                iconName={"Ta:BrandYoutube"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"https://www.youtube.com/@FiatNovumEngineering"}
+          />
+
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__kxw7L)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__ugHg3)}
+                color={"currentColor"}
+                iconName={"Ta:BrandGithub"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"https://github.com/techy-robot"}
+          />
         </div>
       </div>
     </div>
@@ -169,8 +240,7 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
 }
 
 const PlasmicDescendants = {
-  root: ["root", "freeBox", "copyright2026AsherEdwards"],
-  freeBox: ["freeBox", "copyright2026AsherEdwards"],
+  root: ["root", "copyright2026AsherEdwards"],
   copyright2026AsherEdwards: ["copyright2026AsherEdwards"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
@@ -178,7 +248,6 @@ type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  freeBox: "div";
   copyright2026AsherEdwards: "div";
 };
 
@@ -244,7 +313,6 @@ export const PlasmicPageSupportCustomFooter = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    freeBox: makeNodeComponent("freeBox"),
     copyright2026AsherEdwards: makeNodeComponent("copyright2026AsherEdwards"),
 
     // Metadata about props expected for PlasmicPageSupportCustomFooter

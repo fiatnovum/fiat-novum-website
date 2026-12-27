@@ -13,9 +13,9 @@
   grid-column-end: -1 !important;
   padding: 2%;
 }
-.freeBox {
+.freeBox__qg5L6 {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   position: relative;
   width: auto;
   height: auto;
@@ -27,8 +27,18 @@
   bottom: auto;
   right: auto;
   background: var(--token-OTSA-Q13NP_q);
+  column-gap: 5rem;
+  flex-shrink: 0;
   border-radius: var(--token-CuCxm_7nmeX6);
-  padding: 8px;
+  padding: 8px 24px;
+}
+@media (max-width: 640px) {
+  .freeBox__qg5L6 {
+    display: flex;
+    flex-direction: column-reverse;
+    row-gap: 1rem;
+    column-gap: 0px;
+  }
 }
 .copyright2026AsherEdwards {
   text-align: center;
@@ -38,4 +48,87 @@
   width: auto;
   white-space: pre;
   padding: 2%;
+}
+.freeBox__tAwbd {
+  animation: none;
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  column-gap: 1rem;
+  flex-shrink: 0;
+  left: auto;
+  top: auto;
+  padding: 1%;
+}
+@media (max-width: 640px) {
+  .freeBox__tAwbd {
+    animation: none;
+    display: flex;
+    left: auto;
+    top: auto;
+  }
+}
+.uiButton__erc6Q:global(.__wab_instance):global(.__wab_instance) {
+  animation: none;
+  width: auto;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .uiButton__erc6Q:global(.__wab_instance):global(.__wab_instance) {
+    animation: none;
+  }
+}
+.icon__abTce:global(.__wab_instance) {
+  animation: none;
+  max-width: 100%;
+  object-fit: cover;
+}
+.uiButton__kulrr:global(.__wab_instance):global(.__wab_instance) {
+  animation: none;
+  width: auto;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .uiButton__kulrr:global(.__wab_instance):global(.__wab_instance) {
+    animation: none;
+  }
+}
+.icon__yFue:global(.__wab_instance) {
+  animation: none;
+  max-width: 100%;
+  object-fit: cover;
+}
+.uiButton__mXbt6:global(.__wab_instance):global(.__wab_instance) {
+  animation: none;
+  width: auto;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .uiButton__mXbt6:global(.__wab_instance):global(.__wab_instance) {
+    animation: none;
+  }
+}
+.icon__nld9K:global(.__wab_instance) {
+  animation: none;
+  max-width: 100%;
+  object-fit: cover;
+}
+.uiButton__kxw7L:global(.__wab_instance):global(.__wab_instance) {
+  animation: none;
+  width: auto;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .uiButton__kxw7L:global(.__wab_instance):global(.__wab_instance) {
+    animation: none;
+  }
+}
+.icon__ugHg3:global(.__wab_instance) {
+  animation: none;
+  max-width: 100%;
+  object-fit: cover;
 }
