@@ -486,6 +486,24 @@
           "componentType": "component"
         },
         {
+          "id": "-AwhUWgOeO_t",
+          "name": "Contact",
+          "type": "managed",
+          "projectId": "77YCnrwhevb2XmBSeMeRKC",
+          "renderModuleFilePath": "plasmic/fiat_novum/PlasmicContact.tsx",
+          "importSpec": {
+            "modulePath": "../app/contact/page.tsx"
+          },
+          "cssFilePath": "plasmic/fiat_novum/PlasmicContact.module.css",
+          "scheme": "blackbox",
+          "componentType": "page",
+          "path": "/contact",
+          "rsc": {
+            "serverModulePath": "plasmic/fiat_novum/PlasmicContactServer.tsx",
+            "clientModulePath": "../app/contact/page-client.tsx"
+          }
+        },
+        {
           "id": "riYauXw9JJ3G",
           "name": "ConfirmSubscription",
           "type": "managed",
@@ -646,6 +664,12 @@
           "name": "NewsletterSubscribe",
           "displayName": "NewsletterSubscribe",
           "componentImportPath": "@/components/ContentComponents/NewsletterSubscribe"
+        },
+        {
+          "id": "WfC-6PKS10FH",
+          "name": "StarOfBethlehem",
+          "displayName": "StarOfBethlehem",
+          "componentImportPath": "@/components/Stars/StarOfBethlehem"
         }
       ],
       "customFunctions": []

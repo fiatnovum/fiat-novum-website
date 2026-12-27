@@ -13,6 +13,7 @@
   transition-duration: 0.3s;
   color: var(--token-GVsoIpJlGJFU);
   white-space: pre;
+  flex-shrink: 0;
   -webkit-transition-property: all;
   -webkit-transition-duration: 0.3s;
   border-radius: var(--token-__KWzNKQssJD);
@@ -46,6 +47,20 @@
 .rootoutlineStyle:global(.__wab_instance) {
   background: none;
   border: var(--token-KCyQ8PYHLGr-) solid var(--token-W1ScpvjFaWi_);
+}
+.rootjustIcon:global(.__wab_instance) {
+  border: var(--token-gf_m29KWMSak) solid var(--token-W1ScpvjFaWi_);
+}
+.rootjustIcon[data-hovered][data-hovered]:global(.__wab_instance) {
+  border-color: var(--token-FNlGonEzr_jx);
+}
+.rootjustIcon_outlineStyle:global(.__wab_instance) {
+  background: #ffffff00;
+}
+.rootjustIcon_outlineStyle[data-hovered][data-hovered]:global(.__wab_instance) {
+  filter: none;
+  background: #ffffff00;
+  border-color: var(--token-FNlGonEzr_jx);
 }
 .softBackground {
   display: block;
@@ -91,12 +106,16 @@
   align-items: center;
   width: 100%;
   height: 100%;
+  column-gap: var(--token-zb_ht1_8MhFm);
   min-width: 0;
   min-height: 0;
   padding: 0.4rem;
 }
 .freeBoxoutlineStyle {
   padding: 0.2rem;
+}
+.freeBoxjustIcon_outlineStyle {
+  padding: 0.4rem;
 }
 .iconContainer {
   animation: none;
@@ -105,11 +124,49 @@
   position: relative;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1em;
+  height: 1em;
   align-self: center;
+  transform: scale3d(1.4, 1.4, 1);
   flex-shrink: 0;
   padding: 0px;
+}
+.iconContainerjustIcon {
+  display: flex;
+}
+.slotTargetIconSlot > *,
+.slotTargetIconSlot > :global(.__wab_slot) > *,
+.slotTargetIconSlot > :global(.__wab_slot) > :global(.__wab_slot) > *,
+.slotTargetIconSlot
+  > :global(.__wab_slot)
+  > :global(.__wab_slot)
+  > :global(.__wab_slot)
+  > *,
+.slotTargetIconSlot > picture > img,
+.slotTargetIconSlot > :global(.__wab_slot) > picture > img,
+.slotTargetIconSlot
+  > :global(.__wab_slot)
+  > :global(.__wab_slot)
+  > picture
+  > img,
+.slotTargetIconSlot
+  > :global(.__wab_slot)
+  > :global(.__wab_slot)
+  > :global(.__wab_slot)
+  > picture
+  > img {
+  animation: none;
+  transition-property: all;
+  transition-duration: 0.3s;
+  -webkit-transition-property: all;
+  -webkit-transition-duration: 0.3s;
+}
+.slotTargetIconSlotjustIcon_outlineStyle {
+  color: var(--token-W1ScpvjFaWi_);
+}
+.rootjustIcon_outlineStyle[data-hovered]
+  .slotTargetIconSlotjustIcon_outlineStyle {
+  color: var(--token-FNlGonEzr_jx);
 }
 .slotTargetLabeloutlineStyle {
   color: var(--token-W1ScpvjFaWi_);
@@ -124,9 +181,10 @@
   position: relative;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1em;
+  height: 1em;
   align-self: center;
+  transform: scale3d(1.4, 1.4, 1);
   flex-shrink: 0;
   padding: 0px;
 }

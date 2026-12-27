@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useTransform, useAnimationFrame, animate } from 'framer-motion';
 import UiButton from "@/components/UI/UiButton";
 import Icon from "@/components/UI/Icon";
@@ -9,11 +9,13 @@ import styles from "./SkillsMarquee.module.css";
 
 interface SkillsMarqueeProps {
   skills: Skill[];
-  speed?: number; // duration in seconds for one full 50% loop cycle
+  speed?: number; // constant scroll speed in pixels per second
 }
 
-export default function SkillsMarquee({ skills, speed = 30 }: SkillsMarqueeProps) {
+export default function SkillsMarquee({ skills, speed = 100 }: SkillsMarqueeProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const halfWidthRef = useRef(0);
   const x = useMotionValue(0);
   const speedMultiplier = useMotionValue(1);
 
@@ -23,23 +25,40 @@ export default function SkillsMarquee({ skills, speed = 30 }: SkillsMarqueeProps
     return [...skills, ...skills, ...skills, ...skills];
   }, [skills]);
 
-  // Calculate speed in percentage per second (since track loops every -50%)
-  const percentPerSecond = 50 / (speed > 0 ? speed : 30);
+  // Measure half the rendered track width (2 full copies of skills) so loop speed stays constant in px/s
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const updateWidth = () => {
+      halfWidthRef.current = track.scrollWidth / 2;
+    };
+
+    updateWidth();
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(track);
+
+    return () => observer.disconnect();
+  }, [marqueeItems]);
+
+  const pixelsPerSecond = speed > 0 ? speed : 50;
 
   // Continuous frame loop: position integration (dx = speed * dt) eliminates timeline jumps
   useAnimationFrame((_, delta) => {
-    if (marqueeItems.length === 0) return;
+    const halfWidth = halfWidthRef.current;
+    if (marqueeItems.length === 0 || halfWidth <= 0) return;
 
-    const deltaSeconds = delta / 1000;
+    const deltaSeconds = Math.min(delta / 1000, 0.1);
     const currentMultiplier = speedMultiplier.get();
 
     if (currentMultiplier <= 0.0001) return;
 
-    let nextX = x.get() - percentPerSecond * currentMultiplier * deltaSeconds;
+    let nextX = x.get() - pixelsPerSecond * currentMultiplier * deltaSeconds;
 
-    // Wrap around seamlessly at -50%
-    if (nextX <= -50) {
-      nextX += 50;
+    // Wrap around seamlessly after scrolling half the track width (2 full copies)
+    while (nextX <= -halfWidth) {
+      nextX += halfWidth;
     }
 
     x.set(nextX);
@@ -57,7 +76,7 @@ export default function SkillsMarquee({ skills, speed = 30 }: SkillsMarqueeProps
     return () => controls.stop();
   }, [isHovered, speedMultiplier]);
 
-  const xTransform = useTransform(x, (val) => `${val}%`);
+  const xTransform = useTransform(x, (val) => `${val}px`);
 
   if (marqueeItems.length === 0) return null;
 
@@ -67,7 +86,7 @@ export default function SkillsMarquee({ skills, speed = 30 }: SkillsMarqueeProps
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <motion.div style={{ x: xTransform }} className={styles.marqueeTrack}>
+      <motion.div ref={trackRef} style={{ x: xTransform }} className={styles.marqueeTrack}>
         {marqueeItems.map((skill, index) => (
           <div key={`${skill.name}-${index}`} className={styles.marqueeItem}>
             <UiButton
@@ -80,7 +99,6 @@ export default function SkillsMarquee({ skills, speed = 30 }: SkillsMarqueeProps
                   size={20}
                   stroke={1.5}
                   color="var(--plasmic-token-basic-black)"
-                  style={{ marginRight: "8px" }}
                 />
               }
             />

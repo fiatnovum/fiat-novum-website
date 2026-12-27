@@ -76,19 +76,22 @@ export type PlasmicUiButton__VariantMembers = {
   iconStart: "iconStart";
   iconEnd: "iconEnd";
   outlineStyle: "outlineStyle";
+  justIcon: "justIcon";
 };
 export type PlasmicUiButton__VariantsArgs = {
   size?: SingleChoiceArg<"small" | "large">;
   iconStart?: SingleBooleanChoiceArg<"iconStart">;
   iconEnd?: SingleBooleanChoiceArg<"iconEnd">;
   outlineStyle?: SingleBooleanChoiceArg<"outlineStyle">;
+  justIcon?: SingleBooleanChoiceArg<"justIcon">;
 };
 type VariantPropType = keyof PlasmicUiButton__VariantsArgs;
 export const PlasmicUiButton__VariantProps = new Array<VariantPropType>(
   "size",
   "iconStart",
   "iconEnd",
-  "outlineStyle"
+  "outlineStyle",
+  "justIcon"
 );
 
 export type PlasmicUiButton__ArgsType = {
@@ -142,6 +145,7 @@ export interface DefaultUiButtonProps {
   iconStart?: SingleBooleanChoiceArg<"iconStart">;
   iconEnd?: SingleBooleanChoiceArg<"iconEnd">;
   outlineStyle?: SingleBooleanChoiceArg<"outlineStyle">;
+  justIcon?: SingleBooleanChoiceArg<"justIcon">;
   className?: string;
 }
 
@@ -213,6 +217,12 @@ function PlasmicUiButton__RenderFunc(props: {
         variableType: "variant",
         initFunc: ({ $props, $state, $queries, $q, $ctx }) =>
           $props.outlineStyle
+      },
+      {
+        path: "justIcon",
+        type: "private",
+        variableType: "variant",
+        initFunc: ({ $props, $state, $queries, $q, $ctx }) => $props.justIcon
       }
     ],
     [$props, $ctx, $refs]
@@ -266,6 +276,13 @@ function PlasmicUiButton__RenderFunc(props: {
         {
           [sty.rooticonEnd]: hasVariant($state, "iconEnd", "iconEnd"),
           [sty.rooticonStart]: hasVariant($state, "iconStart", "iconStart"),
+          [sty.rooticonStart_outlineStyle]:
+            hasVariant($state, "iconStart", "iconStart") &&
+            hasVariant($state, "outlineStyle", "outlineStyle"),
+          [sty.rootjustIcon]: hasVariant($state, "justIcon", "justIcon"),
+          [sty.rootjustIcon_outlineStyle]:
+            hasVariant($state, "justIcon", "justIcon") &&
+            hasVariant($state, "outlineStyle", "outlineStyle"),
           [sty.rootoutlineStyle]: hasVariant(
             $state,
             "outlineStyle",
@@ -317,6 +334,9 @@ function PlasmicUiButton__RenderFunc(props: {
         data-plasmic-name={"interactionEffect"}
         data-plasmic-override={overrides.interactionEffect}
         className={classNames("all", sty.interactionEffect, {
+          [sty.interactionEffectjustIcon_outlineStyle]:
+            hasVariant($state, "justIcon", "justIcon") &&
+            hasVariant($state, "outlineStyle", "outlineStyle"),
           [sty.interactionEffectsize_large]: hasVariant(
             $state,
             "size",
@@ -332,6 +352,10 @@ function PlasmicUiButton__RenderFunc(props: {
         className={classNames("all", sty.freeBox, {
           [sty.freeBoxiconEnd]: hasVariant($state, "iconEnd", "iconEnd"),
           [sty.freeBoxiconStart]: hasVariant($state, "iconStart", "iconStart"),
+          [sty.freeBoxjustIcon]: hasVariant($state, "justIcon", "justIcon"),
+          [sty.freeBoxjustIcon_outlineStyle]:
+            hasVariant($state, "justIcon", "justIcon") &&
+            hasVariant($state, "outlineStyle", "outlineStyle"),
           [sty.freeBoxoutlineStyle]: hasVariant(
             $state,
             "outlineStyle",
@@ -341,7 +365,13 @@ function PlasmicUiButton__RenderFunc(props: {
           [sty.freeBoxsize_small]: hasVariant($state, "size", "small")
         })}
       >
-        {(hasVariant($state, "iconStart", "iconStart") ? true : false) ? (
+        {(
+          hasVariant($state, "justIcon", "justIcon")
+            ? true
+            : hasVariant($state, "iconStart", "iconStart")
+              ? true
+              : false
+        ) ? (
           <div
             data-plasmic-name={"iconContainer"}
             data-plasmic-override={overrides.iconContainer}
@@ -355,46 +385,72 @@ function PlasmicUiButton__RenderFunc(props: {
                 $state,
                 "iconStart",
                 "iconStart"
-              )
+              ),
+              [sty.iconContainerjustIcon]: hasVariant(
+                $state,
+                "justIcon",
+                "justIcon"
+              ),
+              [sty.iconContainerjustIcon_outlineStyle]:
+                hasVariant($state, "justIcon", "justIcon") &&
+                hasVariant($state, "outlineStyle", "outlineStyle")
             })}
           >
             {renderPlasmicSlot({
               defaultContents: null,
-              value: args.iconSlot
+              value: args.iconSlot,
+              className: classNames(sty.slotTargetIconSlot, {
+                [sty.slotTargetIconSlotjustIcon_outlineStyle]:
+                  hasVariant($state, "justIcon", "justIcon") &&
+                  hasVariant($state, "outlineStyle", "outlineStyle")
+              })
             })}
           </div>
         ) : null}
-        {renderPlasmicSlot({
-          defaultContents: (
-            <div className={classNames("all", "__wab_text", sty.text__dgrNs)}>
-              {"Text"}
-            </div>
-          ),
-          value: args.label,
-          className: classNames(sty.slotTargetLabel, {
-            [sty.slotTargetLabeliconEnd]: hasVariant(
-              $state,
-              "iconEnd",
-              "iconEnd"
-            ),
-            [sty.slotTargetLabeliconStart]: hasVariant(
-              $state,
-              "iconStart",
-              "iconStart"
-            ),
-            [sty.slotTargetLabeloutlineStyle]: hasVariant(
-              $state,
-              "outlineStyle",
-              "outlineStyle"
-            ),
-            [sty.slotTargetLabelsize_large]: hasVariant(
-              $state,
-              "size",
-              "large"
-            ),
-            [sty.slotTargetLabelsize_small]: hasVariant($state, "size", "small")
-          })
-        })}
+        {(hasVariant($state, "justIcon", "justIcon") ? false : true)
+          ? renderPlasmicSlot({
+              defaultContents: (
+                <div
+                  className={classNames("all", "__wab_text", sty.text__dgrNs)}
+                >
+                  {"Text"}
+                </div>
+              ),
+              value: args.label,
+              className: classNames(sty.slotTargetLabel, {
+                [sty.slotTargetLabeliconEnd]: hasVariant(
+                  $state,
+                  "iconEnd",
+                  "iconEnd"
+                ),
+                [sty.slotTargetLabeliconStart]: hasVariant(
+                  $state,
+                  "iconStart",
+                  "iconStart"
+                ),
+                [sty.slotTargetLabeljustIcon]: hasVariant(
+                  $state,
+                  "justIcon",
+                  "justIcon"
+                ),
+                [sty.slotTargetLabeloutlineStyle]: hasVariant(
+                  $state,
+                  "outlineStyle",
+                  "outlineStyle"
+                ),
+                [sty.slotTargetLabelsize_large]: hasVariant(
+                  $state,
+                  "size",
+                  "large"
+                ),
+                [sty.slotTargetLabelsize_small]: hasVariant(
+                  $state,
+                  "size",
+                  "small"
+                )
+              })
+            })
+          : null}
         {(
           hasVariant($state, "iconEnd", "iconEnd")
             ? true

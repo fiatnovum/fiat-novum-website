@@ -2,7 +2,11 @@
 import "@/styles/globals.css";
 import "../components/plasmic/fiat_novum/plasmic.css"; // plasmic-import: 77YCnrwhevb2XmBSeMeRKC/projectcss
 import PageSupportCustomFooter from "@/components/PageSupport/PageSupportCustomFooter";
+import FloatingWidget from "@/components/Stars/FloatingWidget";
 import { Metadata } from "next";
+import { buildOgImageUrl } from "@/lib/og";
+
+const defaultOgImageUrl = buildOgImageUrl({ variant: "default" });
 
 // Universal SEO Metadata fallback
 export const metadata: Metadata = {
@@ -34,8 +38,7 @@ export const metadata: Metadata = {
     description: "Bridging the gap between hardware engineering and magic.",
     images: [
       {
-        url: "/og-image.jpg",
-        // TODO: This should be /public folder, yet to be created
+        url: defaultOgImageUrl,
         width: 1200,
         height: 630,
         alt: "Fiat Novum Portfolio Overview"
@@ -47,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Fiat Novum | Engineering & Design",
     description: "Bridging the gap between hardware engineering and magic.",
-    images: ["/og-image.jpg"]
+    images: [defaultOgImageUrl]
   },
   // Search Engine Crawlers
   robots: {
@@ -84,6 +87,8 @@ export default function RootLayout({
           {/* Render it as a standard React component */}
           <PageSupportCustomFooter />
         </footer>
+
+        <FloatingWidget />
       </body>
     </html>
   );

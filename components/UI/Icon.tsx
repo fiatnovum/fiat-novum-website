@@ -3,6 +3,7 @@
 import React, { useMemo } from "react";
 import * as TablerIcons from "@tabler/icons-react";
 import { IconCpu, type IconProps as TablerIconProps } from "@tabler/icons-react";
+import { customIcons } from "./icons";
 
 export type IconComponentType = React.ComponentType<TablerIconProps>;
 export type IconLibraryResolver = (iconName: string) => IconComponentType;
@@ -26,11 +27,23 @@ export function getTablerIcon(iconName?: string): IconComponentType {
 }
 
 /**
+ * Custom local icons resolver ("fn")
+ */
+export function getCustomIcon(iconName?: string): IconComponentType {
+  if (!iconName) return IconCpu;
+  const cleaned = iconName.trim().toLowerCase();
+  if (!cleaned) return IconCpu;
+
+  return customIcons[cleaned] || IconCpu;
+}
+
+/**
  * Registry of supported icon library resolvers.
  * New icon libraries can easily be registered here with their abbreviation.
  */
 export const iconLibraries: Record<string, IconLibraryResolver> = {
   ta: getTablerIcon,
+  fn: getCustomIcon,
   // Boilerplate: Future icon libraries can be registered here:
   // lu: getLucideIcon,
   // fa: getFontAwesomeIcon,
