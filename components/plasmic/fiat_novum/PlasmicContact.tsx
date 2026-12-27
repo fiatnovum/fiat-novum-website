@@ -102,7 +102,6 @@ export const PlasmicContact__ArgProps = new Array<ArgPropType>();
 export type PlasmicContact__OverridesType = {
   root?: Flex__<"div">;
   pageSupportCustomHeader?: Flex__<typeof PageSupportCustomHeader>;
-  section?: Flex__<"section">;
   h1?: Flex__<"h1">;
   inquiries?: Flex__<"div">;
 };
@@ -210,289 +209,260 @@ function PlasmicContact__RenderFunc(props: {
           />
 
           <div className={classNames("all", sty.freeBox__n91E)}>
-            <section
-              data-plasmic-name={"section"}
-              data-plasmic-override={overrides.section}
-              className={classNames("all", sty.section)}
+            <h1
+              data-plasmic-name={"h1"}
+              data-plasmic-override={overrides.h1}
+              className={classNames(
+                "all",
+                "h1",
+                "h1__77YCn",
+                "__wab_text",
+                sty.h1
+              )}
+              id={"contact"}
             >
-              <h1
-                data-plasmic-name={"h1"}
-                data-plasmic-override={overrides.h1}
-                className={classNames(
-                  "all",
-                  "h1",
-                  "h1__77YCn",
-                  "__wab_text",
-                  sty.h1
-                )}
-                id={"contact"}
-              >
-                {"Contact"}
-              </h1>
-              <div
-                data-plasmic-name={"inquiries"}
-                data-plasmic-override={overrides.inquiries}
-                className={classNames("all", "__wab_text", sty.inquiries)}
-              >
-                {
-                  "Please send all inquiries to my email address, but feel free to browse my other public profiles!"
-                }
-              </div>
-              <div className={classNames("all", sty.freeBox__t1Wu2)}>
-                <UiButton
-                  className={classNames("__wab_instance", sty.uiButton__b6JBi)}
-                  iconSlot={
-                    <div className={classNames("all", sty.freeBox__eTgvq)}>
-                      <Icon
-                        className={classNames(
-                          "__wab_instance",
-                          sty.icon__mwRl1
-                        )}
-                        color={"currentColor"}
-                        iconName={"Ta:Mail"}
-                        size={24}
-                        stroke={2}
-                        style={(() => {
-                          try {
-                            return {
-                              opacity: $state.copied ? 0 : 1,
-                              transform: $state.copied
-                                ? "scale(0.6)"
-                                : "scale(1)",
-                              transition:
-                                "opacity 200ms ease, transform 200ms ease"
-                            };
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return undefined;
-                            }
-                            throw e;
-                          }
-                        })()}
-                      />
-
-                      <Icon
-                        className={classNames("__wab_instance", sty.icon__zMIu)}
-                        color={"currentColor"}
-                        iconName={"Ta:Check"}
-                        size={24}
-                        stroke={2}
-                        style={(() => {
-                          try {
-                            return {
-                              opacity: $state.copied ? 1 : 0,
-                              transform: $state.copied
-                                ? "scale(1)"
-                                : "scale(0.6)",
-                              transition:
-                                "opacity 200ms ease, transform 200ms ease"
-                            };
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return undefined;
-                            }
-                            throw e;
-                          }
-                        })()}
-                      />
-                    </div>
-                  }
-                  iconStart={true}
-                  label={
-                    <div className={classNames("all", sty.freeBox__qgrCh)}>
-                      <div
-                        className={classNames(
-                          "all",
-                          "__wab_text",
-                          sty.text__qInq3
-                        )}
-                        style={{
-                          opacity: $state.copied ? 0 : 1,
-                          transform: $state.copied
-                            ? "translateY(-4px)"
-                            : "translateY(0)",
-                          transition: "opacity 200ms ease, transform 200ms ease"
-                        }}
-                      >
-                        {"asher@fiatnovum.com"}
-                      </div>
-                      <div
-                        className={classNames(
-                          "all",
-                          "__wab_text",
-                          sty.text__zauNp
-                        )}
-                        style={{
-                          opacity: $state.copied ? 1 : 0,
-                          transform: $state.copied
-                            ? "translateY(0)"
-                            : "translateY(4px)",
-                          transition: "opacity 200ms ease, transform 200ms ease"
-                        }}
-                      >
-                        {"Copied!"}
-                      </div>
-                    </div>
-                  }
-                  onClick={async event => {
-                    const $steps = {};
-
-                    $steps["copyToClipboard"] = true
-                      ? (() => {
-                          const actionArgs = {
-                            customFunction: async () => {
-                              return (async () => {
-                                const email = "asher@fiatnovum.com";
-                                if (navigator.clipboard?.writeText) {
-                                  await navigator.clipboard.writeText(email);
-                                } else {
-                                  const input = document.createElement("input");
-                                  input.value = email;
-                                  document.body.appendChild(input);
-                                  input.select();
-                                  document.execCommand("copy");
-                                  document.body.removeChild(input);
-                                }
-                                $state.copied = true;
-                                setTimeout(() => {
-                                  $state.copied = false;
-                                }, 2000);
-                              })();
-                            }
+              {"Contact"}
+            </h1>
+            <div
+              data-plasmic-name={"inquiries"}
+              data-plasmic-override={overrides.inquiries}
+              className={classNames("all", "__wab_text", sty.inquiries)}
+            >
+              {
+                "Please send all inquiries to my email address, but feel free to browse my other public profiles!"
+              }
+            </div>
+            <div className={classNames("all", sty.freeBox__t1Wu2)}>
+              <UiButton
+                className={classNames("__wab_instance", sty.uiButton__b6JBi)}
+                iconSlot={
+                  <div className={classNames("all", sty.freeBox__eTgvq)}>
+                    <Icon
+                      className={classNames("__wab_instance", sty.icon__mwRl1)}
+                      color={"currentColor"}
+                      iconName={"Ta:Mail"}
+                      size={24}
+                      stroke={2}
+                      style={(() => {
+                        try {
+                          return {
+                            opacity: $state.copied ? 0 : 1,
+                            transform: $state.copied
+                              ? "scale(0.6)"
+                              : "scale(1)",
+                            transition:
+                              "opacity 200ms ease, transform 200ms ease"
                           };
-                          return (({ customFunction }) => {
-                            return customFunction();
-                          })?.apply(null, [actionArgs]);
-                        })()
-                      : undefined;
-                    if (
-                      $steps["copyToClipboard"] != null &&
-                      typeof $steps["copyToClipboard"] === "object" &&
-                      typeof $steps["copyToClipboard"].then === "function"
-                    ) {
-                      $steps["copyToClipboard"] =
-                        await $steps["copyToClipboard"];
-                    }
-                  }}
-                  submitsForm={false}
-                />
+                        } catch (e) {
+                          if (
+                            e instanceof TypeError ||
+                            e?.plasmicType === "PlasmicUndefinedDataError"
+                          ) {
+                            return undefined;
+                          }
+                          throw e;
+                        }
+                      })()}
+                    />
 
-                <UiButton
-                  className={classNames("__wab_instance", sty.uiButton___19OTr)}
-                  iconSlot={
-                    <div className={classNames("all", sty.freeBox__w3Px1)}>
-                      <Icon
-                        className={classNames(
-                          "__wab_instance",
-                          sty.icon__m8GK6
-                        )}
-                        color={"currentColor"}
-                        iconName={"Ta:BrandLinkedin"}
-                        size={24}
-                        stroke={2}
-                      />
-                    </div>
-                  }
-                  iconStart={true}
-                  label={
+                    <Icon
+                      className={classNames("__wab_instance", sty.icon__zMIu)}
+                      color={"currentColor"}
+                      iconName={"Ta:Check"}
+                      size={24}
+                      stroke={2}
+                      style={(() => {
+                        try {
+                          return {
+                            opacity: $state.copied ? 1 : 0,
+                            transform: $state.copied
+                              ? "scale(1)"
+                              : "scale(0.6)",
+                            transition:
+                              "opacity 200ms ease, transform 200ms ease"
+                          };
+                        } catch (e) {
+                          if (
+                            e instanceof TypeError ||
+                            e?.plasmicType === "PlasmicUndefinedDataError"
+                          ) {
+                            return undefined;
+                          }
+                          throw e;
+                        }
+                      })()}
+                    />
+                  </div>
+                }
+                iconStart={true}
+                label={
+                  <div className={classNames("all", sty.freeBox__qgrCh)}>
                     <div
                       className={classNames(
                         "all",
                         "__wab_text",
-                        sty.text__aZgb
+                        sty.text__qInq3
                       )}
+                      style={{
+                        opacity: $state.copied ? 0 : 1,
+                        transform: $state.copied
+                          ? "translateY(-4px)"
+                          : "translateY(0)",
+                        transition: "opacity 200ms ease, transform 200ms ease"
+                      }}
                     >
-                      {"asher-j-edwards1"}
+                      {"asher@fiatnovum.com"}
                     </div>
-                  }
-                  linkTo={"https://www.linkedin.com/in/asher-j-edwards1/"}
-                />
+                    <div
+                      className={classNames(
+                        "all",
+                        "__wab_text",
+                        sty.text__zauNp
+                      )}
+                      style={{
+                        opacity: $state.copied ? 1 : 0,
+                        transform: $state.copied
+                          ? "translateY(0)"
+                          : "translateY(4px)",
+                        transition: "opacity 200ms ease, transform 200ms ease"
+                      }}
+                    >
+                      {"Copied!"}
+                    </div>
+                  </div>
+                }
+                onClick={async event => {
+                  const $steps = {};
 
-                <UiButton
-                  className={classNames("__wab_instance", sty.uiButton__iVuW1)}
-                  iconSlot={
+                  $steps["copyToClipboard"] = true
+                    ? (() => {
+                        const actionArgs = {
+                          customFunction: async () => {
+                            return (async () => {
+                              const email = "asher@fiatnovum.com";
+                              if (navigator.clipboard?.writeText) {
+                                await navigator.clipboard.writeText(email);
+                              } else {
+                                const input = document.createElement("input");
+                                input.value = email;
+                                document.body.appendChild(input);
+                                input.select();
+                                document.execCommand("copy");
+                                document.body.removeChild(input);
+                              }
+                              $state.copied = true;
+                              setTimeout(() => {
+                                $state.copied = false;
+                              }, 2000);
+                            })();
+                          }
+                        };
+                        return (({ customFunction }) => {
+                          return customFunction();
+                        })?.apply(null, [actionArgs]);
+                      })()
+                    : undefined;
+                  if (
+                    $steps["copyToClipboard"] != null &&
+                    typeof $steps["copyToClipboard"] === "object" &&
+                    typeof $steps["copyToClipboard"].then === "function"
+                  ) {
+                    $steps["copyToClipboard"] = await $steps["copyToClipboard"];
+                  }
+                }}
+                submitsForm={false}
+              />
+
+              <UiButton
+                className={classNames("__wab_instance", sty.uiButton___19OTr)}
+                iconSlot={
+                  <div className={classNames("all", sty.freeBox__w3Px1)}>
                     <Icon
-                      className={classNames("__wab_instance", sty.icon__iP9Gl)}
+                      className={classNames("__wab_instance", sty.icon__m8GK6)}
                       color={"currentColor"}
-                      iconName={"Ta:BrandYoutube"}
+                      iconName={"Ta:BrandLinkedin"}
                       size={24}
                       stroke={2}
                     />
-                  }
-                  iconStart={true}
-                  label={
-                    <div
-                      className={classNames(
-                        "all",
-                        "__wab_text",
-                        sty.text__seYb0
-                      )}
-                    >
-                      {"@FiatNovumEngineering"}
-                    </div>
-                  }
-                  linkTo={"https://www.youtube.com/@FiatNovumEngineering"}
-                />
+                  </div>
+                }
+                iconStart={true}
+                label={
+                  <div
+                    className={classNames("all", "__wab_text", sty.text__aZgb)}
+                  >
+                    {"asher-j-edwards1"}
+                  </div>
+                }
+                linkTo={"https://www.linkedin.com/in/asher-j-edwards1/"}
+              />
 
-                <UiButton
-                  className={classNames("__wab_instance", sty.uiButton___17SF8)}
-                  iconSlot={
-                    <Icon
-                      className={classNames("__wab_instance", sty.icon__tmgYo)}
-                      color={"currentColor"}
-                      iconName={"Ta:BrandGithub"}
-                      size={24}
-                      stroke={2}
-                    />
-                  }
-                  iconStart={true}
-                  label={
-                    <div
-                      className={classNames(
-                        "all",
-                        "__wab_text",
-                        sty.text__zSFop
-                      )}
-                    >
-                      {"techy-robot"}
-                    </div>
-                  }
-                  linkTo={"https://github.com/techy-robot"}
-                />
+              <UiButton
+                className={classNames("__wab_instance", sty.uiButton__iVuW1)}
+                iconSlot={
+                  <Icon
+                    className={classNames("__wab_instance", sty.icon__iP9Gl)}
+                    color={"currentColor"}
+                    iconName={"Ta:BrandYoutube"}
+                    size={24}
+                    stroke={2}
+                  />
+                }
+                iconStart={true}
+                label={
+                  <div
+                    className={classNames("all", "__wab_text", sty.text__seYb0)}
+                  >
+                    {"@FiatNovumEngineering"}
+                  </div>
+                }
+                linkTo={"https://www.youtube.com/@FiatNovumEngineering"}
+              />
 
-                <UiButton
-                  className={classNames("__wab_instance", sty.uiButton__kfUcl)}
-                  iconSlot={
-                    <Icon
-                      className={classNames("__wab_instance", sty.icon__evpv4)}
-                      color={"currentColor"}
-                      iconName={"Fn:Kofi"}
-                      size={24}
-                      stroke={2}
-                    />
-                  }
-                  iconStart={true}
-                  label={
-                    <div
-                      className={classNames(
-                        "all",
-                        "__wab_text",
-                        sty.text__rkfrs
-                      )}
-                    >
-                      {"fiatnovum"}
-                    </div>
-                  }
-                  linkTo={"https://ko-fi.com/fiatnovum"}
-                />
-              </div>
-            </section>
+              <UiButton
+                className={classNames("__wab_instance", sty.uiButton___17SF8)}
+                iconSlot={
+                  <Icon
+                    className={classNames("__wab_instance", sty.icon__tmgYo)}
+                    color={"currentColor"}
+                    iconName={"Ta:BrandGithub"}
+                    size={24}
+                    stroke={2}
+                  />
+                }
+                iconStart={true}
+                label={
+                  <div
+                    className={classNames("all", "__wab_text", sty.text__zSFop)}
+                  >
+                    {"techy-robot"}
+                  </div>
+                }
+                linkTo={"https://github.com/techy-robot"}
+              />
+
+              <UiButton
+                className={classNames("__wab_instance", sty.uiButton__kfUcl)}
+                iconSlot={
+                  <Icon
+                    className={classNames("__wab_instance", sty.icon__evpv4)}
+                    color={"currentColor"}
+                    iconName={"Fn:Kofi"}
+                    size={24}
+                    stroke={2}
+                  />
+                }
+                iconStart={true}
+                label={
+                  <div
+                    className={classNames("all", "__wab_text", sty.text__rkfrs)}
+                  >
+                    {"fiatnovum"}
+                  </div>
+                }
+                linkTo={"https://ko-fi.com/fiatnovum"}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -501,9 +471,8 @@ function PlasmicContact__RenderFunc(props: {
 }
 
 const PlasmicDescendants = {
-  root: ["root", "pageSupportCustomHeader", "section", "h1", "inquiries"],
+  root: ["root", "pageSupportCustomHeader", "h1", "inquiries"],
   pageSupportCustomHeader: ["pageSupportCustomHeader"],
-  section: ["section", "h1", "inquiries"],
   h1: ["h1"],
   inquiries: ["inquiries"]
 } as const;
@@ -513,7 +482,6 @@ type DescendantsType<T extends NodeNameType> =
 type NodeDefaultElementType = {
   root: "div";
   pageSupportCustomHeader: typeof PageSupportCustomHeader;
-  section: "section";
   h1: "h1";
   inquiries: "div";
 };
@@ -581,7 +549,6 @@ export const PlasmicContact = Object.assign(
   {
     // Helper components rendering sub-elements
     pageSupportCustomHeader: makeNodeComponent("pageSupportCustomHeader"),
-    section: makeNodeComponent("section"),
     h1: makeNodeComponent("h1"),
     inquiries: makeNodeComponent("inquiries"),
 
