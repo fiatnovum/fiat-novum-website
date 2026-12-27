@@ -18,8 +18,28 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const ctx = await makeAppRouterPageCtx({ params, searchParams });
   const metadata = generateDynamicMetadata({}, ctx);
+  const parentMetadata = await parent;
 
-  return { ...(await parent), ...metadata } as unknown as Metadata;
+  return {
+    ...parentMetadata,
+    ...metadata,
+    title: "Contact",
+    description:
+      "Get in touch with Asher Edwards at Fiat Novum or browse public profiles on LinkedIn, YouTube, and GitHub.",
+    openGraph: {
+      ...parentMetadata.openGraph,
+      title: "Contact | Fiat Novum",
+      description:
+        "Get in touch with Asher Edwards at Fiat Novum or browse public profiles on LinkedIn, YouTube, and GitHub.",
+      url: "/contact"
+    },
+    twitter: {
+      ...parentMetadata.twitter,
+      title: "Contact | Fiat Novum",
+      description:
+        "Get in touch with Asher Edwards at Fiat Novum or browse public profiles on LinkedIn, YouTube, and GitHub."
+    }
+  } as unknown as Metadata;
 }
 
 async function Contact({ params, searchParams }: PlasmicPageProps) {

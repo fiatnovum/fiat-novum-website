@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/blog',
         '/projects',
         '/skills',
+        '/contact',
         // Add other specific static paths
     ];
 
