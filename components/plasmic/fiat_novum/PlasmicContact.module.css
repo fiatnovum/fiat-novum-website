@@ -210,3 +210,21 @@
 .text__zSFop {
   white-space: pre;
 }
+.uiButton__kfUcl:global(.__wab_instance):global(.__wab_instance) {
+  animation: none;
+  width: auto;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .uiButton__kfUcl:global(.__wab_instance):global(.__wab_instance) {
+    animation: none;
+  }
+}
+.icon__evpv4:global(.__wab_instance) {
+  animation: none;
+  max-width: 100%;
+  object-fit: cover;
+}
+.text__rkfrs {
+  white-space: pre;
+}

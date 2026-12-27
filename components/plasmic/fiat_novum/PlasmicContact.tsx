@@ -465,6 +465,32 @@ function PlasmicContact__RenderFunc(props: {
                   }
                   linkTo={"https://github.com/techy-robot"}
                 />
+
+                <UiButton
+                  className={classNames("__wab_instance", sty.uiButton__kfUcl)}
+                  iconSlot={
+                    <Icon
+                      className={classNames("__wab_instance", sty.icon__evpv4)}
+                      color={"currentColor"}
+                      iconName={"Fn:Kofi"}
+                      size={24}
+                      stroke={2}
+                    />
+                  }
+                  iconStart={true}
+                  label={
+                    <div
+                      className={classNames(
+                        "all",
+                        "__wab_text",
+                        sty.text__rkfrs
+                      )}
+                    >
+                      {"fiatnovum"}
+                    </div>
+                  }
+                  linkTo={"https://ko-fi.com/fiatnovum"}
+                />
               </div>
             </section>
           </div>

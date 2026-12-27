@@ -335,6 +335,23 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
             label={null}
             linkTo={"https://github.com/techy-robot"}
           />
+
+          <UiButton
+            className={classNames("__wab_instance", sty.uiButton__enGi)}
+            iconSlot={
+              <Icon
+                className={classNames("__wab_instance", sty.icon__p4ILk)}
+                color={"currentColor"}
+                iconName={"Fn:Kofi"}
+                size={24}
+                stroke={2}
+              />
+            }
+            iconStart={true}
+            justIcon={true}
+            label={null}
+            linkTo={"https://ko-fi.com/fiatnovum"}
+          />
         </div>
       </div>
     </div>
