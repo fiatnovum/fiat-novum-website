@@ -83,7 +83,7 @@ export type PlasmicUiButton__VariantsArgs = {
   iconStart?: SingleBooleanChoiceArg<"iconStart">;
   iconEnd?: SingleBooleanChoiceArg<"iconEnd">;
   outlineStyle?: SingleBooleanChoiceArg<"outlineStyle">;
-  justIcon?: MultiChoiceArg<"justIcon">;
+  justIcon?: SingleBooleanChoiceArg<"justIcon">;
 };
 type VariantPropType = keyof PlasmicUiButton__VariantsArgs;
 export const PlasmicUiButton__VariantProps = new Array<VariantPropType>(
@@ -145,7 +145,7 @@ export interface DefaultUiButtonProps {
   iconStart?: SingleBooleanChoiceArg<"iconStart">;
   iconEnd?: SingleBooleanChoiceArg<"iconEnd">;
   outlineStyle?: SingleBooleanChoiceArg<"outlineStyle">;
-  justIcon?: MultiChoiceArg<"justIcon">;
+  justIcon?: SingleBooleanChoiceArg<"justIcon">;
   className?: string;
 }
 
@@ -280,6 +280,9 @@ function PlasmicUiButton__RenderFunc(props: {
             hasVariant($state, "iconStart", "iconStart") &&
             hasVariant($state, "outlineStyle", "outlineStyle"),
           [sty.rootjustIcon]: hasVariant($state, "justIcon", "justIcon"),
+          [sty.rootjustIcon_outlineStyle]:
+            hasVariant($state, "justIcon", "justIcon") &&
+            hasVariant($state, "outlineStyle", "outlineStyle"),
           [sty.rootoutlineStyle]: hasVariant(
             $state,
             "outlineStyle",
@@ -331,11 +334,9 @@ function PlasmicUiButton__RenderFunc(props: {
         data-plasmic-name={"interactionEffect"}
         data-plasmic-override={overrides.interactionEffect}
         className={classNames("all", sty.interactionEffect, {
-          [sty.interactionEffectjustIcon]: hasVariant(
-            $state,
-            "justIcon",
-            "justIcon"
-          ),
+          [sty.interactionEffectjustIcon_outlineStyle]:
+            hasVariant($state, "justIcon", "justIcon") &&
+            hasVariant($state, "outlineStyle", "outlineStyle"),
           [sty.interactionEffectsize_large]: hasVariant(
             $state,
             "size",
@@ -352,6 +353,9 @@ function PlasmicUiButton__RenderFunc(props: {
           [sty.freeBoxiconEnd]: hasVariant($state, "iconEnd", "iconEnd"),
           [sty.freeBoxiconStart]: hasVariant($state, "iconStart", "iconStart"),
           [sty.freeBoxjustIcon]: hasVariant($state, "justIcon", "justIcon"),
+          [sty.freeBoxjustIcon_outlineStyle]:
+            hasVariant($state, "justIcon", "justIcon") &&
+            hasVariant($state, "outlineStyle", "outlineStyle"),
           [sty.freeBoxoutlineStyle]: hasVariant(
             $state,
             "outlineStyle",
@@ -386,18 +390,19 @@ function PlasmicUiButton__RenderFunc(props: {
                 $state,
                 "justIcon",
                 "justIcon"
-              )
+              ),
+              [sty.iconContainerjustIcon_outlineStyle]:
+                hasVariant($state, "justIcon", "justIcon") &&
+                hasVariant($state, "outlineStyle", "outlineStyle")
             })}
           >
             {renderPlasmicSlot({
               defaultContents: null,
               value: args.iconSlot,
               className: classNames(sty.slotTargetIconSlot, {
-                [sty.slotTargetIconSlotjustIcon]: hasVariant(
-                  $state,
-                  "justIcon",
-                  "justIcon"
-                )
+                [sty.slotTargetIconSlotjustIcon_outlineStyle]:
+                  hasVariant($state, "justIcon", "justIcon") &&
+                  hasVariant($state, "outlineStyle", "outlineStyle")
               })
             })}
           </div>
