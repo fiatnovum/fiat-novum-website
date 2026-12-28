@@ -333,7 +333,7 @@ function PlasmicPageSupportCustomFooter__RenderFunc(props: {
             iconStart={true}
             justIcon={true}
             label={null}
-            linkTo={"https://github.com/techy-robot"}
+            linkTo={"https://github.com/fiatnovum"}
           />
 
           <UiButton

@@ -435,10 +435,10 @@ function PlasmicContact__RenderFunc(props: {
                   <div
                     className={classNames("all", "__wab_text", sty.text__zSFop)}
                   >
-                    {"techy-robot"}
+                    {"fiatnovum"}
                   </div>
                 }
-                linkTo={"https://github.com/techy-robot"}
+                linkTo={"https://github.com/fiatnovum"}
               />
 
               <UiButton
