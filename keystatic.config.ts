@@ -143,7 +143,7 @@ export default config({
     // Uses local files on machine, but connects to GitHub in production
     kind: process.env.NODE_ENV === 'production' ? 'github' : 'local',
     repo: {
-      owner: 'techy-robot',
+      owner: 'fiatnovum',
       name: 'fiat-novum-website',
     },
     branchPrefix: 'content/',

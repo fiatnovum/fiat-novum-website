@@ -191,7 +191,7 @@ function PlasmicPageSupport404__RenderFunc(props: {
                 )}
                 component={Link}
                 href={
-                  "https://github.com/techy-robot/fiat-novum-website/commits/main/"
+                  "https://github.com/fiatnovum/fiat-novum-website/commits/main/"
                 }
                 legacyBehavior={false}
                 platform={"nextjs"}
@@ -241,7 +241,6 @@ type NodeOverridesType<T extends NodeNameType> = Pick<
   PlasmicPageSupport404__OverridesType,
   DescendantsType<T>
 >;
-
 type NodeComponentProps<T extends NodeNameType> =
   // Explicitly specify variants, args, and overrides as objects
   {
